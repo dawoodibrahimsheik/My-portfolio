@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sheik Dawood Ibrahim — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0f1a; --text:#e8eefb; --muted:#a8b3cf; --accent:#6ab5ff; --accent2:#9b7bff; --header-h:70px; }
+    *{box-sizing:border-box;scroll-behavior:smooth;}
+    html{scroll-padding-top:var(--header-h);}
+    body{margin:0;font-family:Inter,sans-serif;background:var(--bg);color:var(--text);}
+    header{position:sticky;top:0;z-index:100;background:rgba(11,15,26,.95);backdrop-filter:blur(6px);padding:15px 25px;display:flex;justify-content:space-between;align-items:center;}
+    header h1{margin:0;font-size:20px;}
+    nav{display:flex;gap:12px;flex-wrap:wrap;}
+    nav a{padding:8px 14px;border-radius:8px;text-decoration:none;color:var(--muted);background:rgba(255,255,255,0.08);transition:.3s;font-weight:600;}
+    nav a:hover,nav a.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;}
+    section{max-width:1000px;margin:60px auto;padding:20px;background:rgba(255,255,255,0.06);border-radius:12px;}
+    h2{margin-top:0;color:#fff;}
+    ul{margin:0;padding-left:20px;}
+    .btn-download{display:inline-block;margin-top:15px;padding:10px 16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;text-decoration:none;border-radius:8px;font-weight:600;}
+    footer{text-align:center;padding:40px;color:var(--muted);}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sheik Dawood Ibrahim</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <h2>Career Objective</h2>
+    <p>Versatile and goal-oriented professional seeking an opportunity to contribute value to a progressive organization. Eager to apply my skills, adapt to evolving challenges, and grow through meaningful work and collaboration.</p>
+    <a class="btn-download" href="Sheik_CV.pdf" download>📄 Download CV</a>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <h2>Professional Experience</h2>
+    <h3>Analyst - WebFOCUS BI Tool</h3>
+    <p><strong>Tata Consultancy Services</strong> | May 2024 – July 2025</p>
+    <p><em>Rental Car Application Project – For a global rental car provider in the travel and tourism sector</em></p>
+    <ul>
+      <li>Monitored and managed scheduled report jobs ensuring timely delivery and minimal downtime.</li>
+      <li>Debugged and resolved reporting issues using WebFOCUS scripting.</li>
+      <li>Utilized SQL for data validation and troubleshooting.</li>
+      <li>Collaborated via JIRA & ServiceNow for issue tracking and incidents.</li>
+      <li>Maintained documentation of job runs, errors, and workflows.</li>
+      <li>Implemented ETL processes to clean and prepare data for reporting.</li>
+    </ul>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <h2>Education</h2>
+    <p><strong>B.E (Computer Science & Engineering)</strong><br>Aalim Muhammed Salegh College of Engineering (2019–2023) – 81.4%</p>
+    <p><strong>Class XII</strong><br>Don Bosco Higher Secondary School (2018–2019) – 62%</p>
+    <p><strong>Class X</strong><br>Don Bosco Matriculation School (2016–2017) – 81%</p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>Proficient in SQL, Power BI, Excel</li>
+      <li>Basic knowledge of Python</li>
+      <li>STLC, SDLC, Agile methodologies</li>
+      <li>Data validation, reconciliation, issue resolution</li>
+      <li>Analytical, detail-oriented, strong collaboration</li>
+      <li>Fast learner with proactive mindset</li>
+    </ul>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>📧 <a href="mailto:dawoodibrahimsheik@gmail.com">dawoodibrahimsheik@gmail.com</a></p>
+    <p>📱 <a href="tel:+919498448278">+91 94984 48278</a></p>
+    <p>📍 Chennai, India</p>
+    <p>🔗 <a href="https://www.linkedin.com/in/sheik-dawood-ibrahim" target="_blank">LinkedIn</a></p>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Sheik Dawood Ibrahim
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const navLinks = document.querySelectorAll('nav a');
+    const sections = document.querySelectorAll('section');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        const top = window.scrollY;
+        if(top >= sec.offsetTop - 80) current = sec.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if(link.getAttribute('href').includes(current)) link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
